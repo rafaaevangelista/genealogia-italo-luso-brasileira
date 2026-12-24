@@ -6,7 +6,7 @@ Texto integral: https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
 
 Você pode copiar, redistribuir, adaptar e usar comercialmente, desde que dê crédito e licencie o derivado sob os mesmos termos.
 
-O código — `gerador/build-tree.mjs` e os exemplos em `gerador/exemplo/` — está sob [licença MIT](LICENSE).
+O código — `gerador/build-tree.mjs` e os exemplos em `gerador/exemplo/` — está sob [GNU GPL versão 3](LICENSE). A Creative Commons declarou a CC BY-SA 4.0 compatível em via única com a GPLv3, de modo que um derivado que combine texto e código pode ser distribuído sob a GPLv3.
 
 Atribuição sugerida:
 

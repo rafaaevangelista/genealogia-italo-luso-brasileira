@@ -32,6 +32,8 @@ Ler a referência que corresponde ao caso:
 - `referencias/brasil-escravidao.md` — **ler a abertura antes de qualquer busca sobre ancestral escravizado.** Há um ponto de método que inverte a genealogia convencional: a chave de busca costuma ser o nome do escravizador, não o do ancestral.
 - `referencias/portugal.md` e `referencias/italia.md`.
 - `referencias/bibliografia-como-instrumento.md` — como alcançar acervo que não se pode visitar.
+- `referencias/busca-em-instrumentos-de-pesquisa.md` — **a busca do catálogo de um arquivo procura em descrições, não no conteúdo.** Os instrumentos de pesquisa costumam ser PDFs com OCR indexado por buscadores externos: busca restrita ao domínio acha nome que o catálogo não acha.
+- `referencias/campinas-escravidao.md` — fundo judiciário do CMU (50 mil processos), meia sisa, ações de liberdade, Gazeta de Campinas.
 - `referencias/pistas-da-web.md` — o que extrair de árvore alheia sem importar erro.
 - `referencias/leitura-de-registros.md` — armadilhas na leitura do documento.
 - `referencias/dna.md` — se houver dado genético envolvido.

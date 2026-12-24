@@ -11,12 +11,13 @@ Quase toda a documentação e o ferramental de genealogia disponíveis hoje fora
 - [Níveis de evidência e organização por ticket](metodo/niveis-de-evidencia.md) — a escala A-E, a regra de desempate entre registros que discordam, e a numeração Ahnentafel com a ressalva do colapso de pedigree.
 - [Leitura de registros](metodo/leitura-de-registros.md) — sobrenomes devocionais, classificação de cor, idades declaradas, variação de grafia.
 - [Bibliografia como instrumento de busca](metodo/bibliografia-como-instrumento.md) — como usar tese e artigo para alcançar acervo que você não pode visitar.
+- [Buscar dentro do instrumento, não no catálogo](metodo/busca-em-instrumentos-de-pesquisa.md) — por que a busca do arquivo acha 21 coisas onde há 50 mil processos, e o que fazer a respeito.
 - [Pistas da web](metodo/pistas-da-web.md) — o que extrair de árvore alheia sem importar erro, e por que consenso entre árvores não é evidência.
 - [DNA](metodo/dna.md) — o que um segmento prova e o que não prova.
 
 **[`acervos/`](acervos/)** — onde estão os documentos, com o que já foi verificado e quando.
 
-- [Brasil](acervos/brasil.md) · [Registros de pessoas escravizadas](acervos/brasil-escravidao.md) · [Portugal](acervos/portugal.md) · [Itália](acervos/italia.md)
+- [Brasil](acervos/brasil.md) · [Registros de pessoas escravizadas](acervos/brasil-escravidao.md) · [Campinas](acervos/campinas-escravidao.md) · [Portugal](acervos/portugal.md) · [Itália](acervos/italia.md)
 
 **[`gerador/`](gerador/)** — ferramenta em Node, sem dependências, que lê fichas de ancestrais em JSON e gera um site de árvore e um CSV. A árvore é colorida **por nível de evidência**, de modo que se vê onde ela é frágil. [Como usar](gerador/README.md).
 
@@ -40,7 +41,7 @@ São bem-vindas, sobretudo coordenadas de arquivo de outras regiões. Ver [CONTR
 
 ## Licença
 
-Código em [MIT](LICENSE). Documentação em [CC BY-SA 4.0](LICENSE-DOCS.md).
+Código em [GPL-3.0](LICENSE). Documentação em [CC BY-SA 4.0](LICENSE-DOCS.md), que é compatível em via única com a GPLv3.
 
 ## Créditos
 
