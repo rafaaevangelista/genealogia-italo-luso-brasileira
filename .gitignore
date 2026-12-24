@@ -1,0 +1,11 @@
+# saída do gerador
+site/
+*.skill
+
+# dados de pesquisa pessoal — nunca versionar
+tickets/
+media/
+arvore_*/
+
+node_modules/
+.DS_Store
