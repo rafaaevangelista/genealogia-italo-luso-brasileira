@@ -14,13 +14,13 @@ Terceira: sobrenomes devocionais (da Paixão, dos Santos, da Conceição, de Jes
 
 ## Tipos de fonte, por rendimento
 
-**Livros paroquiais de escravos** — batismo, casamento e óbito, às vezes em livro próprio, às vezes misturados ao livro geral. O batismo é o mais rico: nomeia a criança, a mãe, a condição e por vezes a origem dela (crioula, africana, nação), o senhor, e os padrinhos. Os padrinhos importam: padrinho livre ou forro é pista de rede social e às vezes de parentesco. Muitos estão no FamilySearch — ver a seção de busca por DGS no SKILL.md.
+**Livros paroquiais de escravos** — batismo, casamento e óbito, às vezes em livro próprio, às vezes misturados ao livro geral. O batismo é o mais rico: nomeia a criança, a mãe, a condição e por vezes a origem dela (crioula, africana, nação), o senhor, e os padrinhos. Os padrinhos importam: padrinho livre ou forro é pista de rede social e às vezes de parentesco. Muitos estão no FamilySearch — ver a busca em texto integral por grupo em [`brasil.md`](brasil.md).
 
 **Matrícula de escravos, 1872-1873** — a matrícula especial criada pela Lei do Ventre Livre, feita entre abril de 1872 e setembro de 1873, registrou nome, cor, idade e ocupação. É descrita na literatura como o único manuscrito nominativo de um censo nacional preservado, ainda que parcialmente, por todo o país. O acervo inclui matrícula por município de 1872 a 1887 (dezenas de volumes) e **índice alfabético dos escravos pelo nome dos senhores** para várias cidades, 1872-1886. Procurar no arquivo público do estado correspondente e no Arquivo Nacional.
 
 **Inventários post-mortem e testamentos** — pessoas escravizadas aparecem arroladas como bens, com nome, idade, origem, valor e, com sorte, agrupadas por família. É a fonte que mais frequentemente revela laços familiares. Em geral nos arquivos públicos estaduais, por comarca.
 
-**Cartas de alforria** — nos livros de notas dos tabeliães. Nomeiam a pessoa, o senhor, o preço ou a condição. O APERS publica catálogo seletivo delas para o Rio Grande do Sul.
+**Cartas de alforria** — nos livros de notas dos tabeliães, parte deles no FamilySearch. Nomeiam a pessoa, o senhor, o preço ou a condição. O APERS publica catálogo seletivo delas para o Rio Grande do Sul.
 
 **Anúncios de jornal** — compra, venda e sobretudo fuga. O anúncio de fuga descreve a pessoa com detalhe que nenhuma outra fonte traz: estatura, marcas, dentes, sotaque, ofício, origem africana, a quem pertencia. Buscável em texto integral na Hemeroteca Digital Brasileira (`memoria.bn.gov.br`). **Atenção:** o conteúdo disponível nos terminais internos da Biblioteca Nacional é maior que o da internet; alguns títulos só se consultam presencialmente.
 
@@ -42,9 +42,9 @@ Terceira: sobrenomes devocionais (da Paixão, dos Santos, da Conceição, de Jes
 
 ## Rio Grande do Sul
 
-**APERS** — `buscadocumentos.apers.rs.gov.br`. Indexado, em boa parte **não digitalizado**; pesquisa **só presencial, com agendamento**. Sala de Pesquisa: `saladepesquisa@spgg.rs.gov.br`, (51) 3288-1375. O endereço antigo `@planejamento` está morto. Publica de graça os *Catálogos Seletivos Documentos da Escravidão*: Inventários (vols. 1-4), Processos Crimes e Testamentos — esses catálogos são nominais e consultáveis remotamente, mesmo quando o documento não é.
+**APERS** — `buscadocumentos.apers.rs.gov.br`. Indexado, em boa parte **não digitalizado**; o que não foi digitalizado é **só presencial, com agendamento**. Antes de concluir que um fundo é presencial, procurar o município no catálogo do FamilySearch, assunto "Slavery and bondage": parte dos livros de tabelionato está online, como os de [Alegrete](alegrete.md). Sala de Pesquisa: `saladepesquisa@spgg.rs.gov.br`, (51) 3288-1375. O endereço antigo `@planejamento` está morto. Publica de graça os *Catálogos Seletivos Documentos da Escravidão*: Inventários (vols. 1-4), Processos Crimes e Testamentos — esses catálogos são nominais e consultáveis remotamente, mesmo quando o documento não é.
 
-Quando o documento é presencial e você não pode ir: ver `bibliografia-como-instrumento.md`. Uma tese que trabalhou aquele fundo é o melhor substituto remoto que existe.
+Quando o documento é presencial e você não pode ir: ver [bibliografia como instrumento](../metodo/bibliografia-como-instrumento.md). Uma tese que trabalhou aquele fundo é o melhor substituto remoto que existe.
 
 ## Ética e linguagem
 

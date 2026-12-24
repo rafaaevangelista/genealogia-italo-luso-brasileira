@@ -8,7 +8,11 @@ Cada entrada traz a data da última verificação. Confira antes de viajar.
 
 Método: contar ocorrências com termo largo (só o sobrenome, ou só o nome próprio), depois estreitar. **Toda ocorrência é pista, não achado — abrir sempre a imagem.**
 
-**Cuidado capital com resultado zero.** Nem todo volume digitalizado está no índice de texto integral. Há acervo com imagem e sem transcrição, e nele a busca sempre retorna nada. Antes de concluir ausência, verificar se o grupo está indexado — o teste é buscar um termo que certamente está no volume (um sobrenome muito comum, ou o nome do município) e ver se retorna alguma coisa.
+**Cuidado capital com resultado zero.** Nem todo volume digitalizado está no índice de texto integral. Há acervo com imagem e sem transcrição, e nele a busca sempre retorna nada. Antes de concluir ausência, verificar se o grupo está indexado — o teste é buscar um termo que certamente está no volume (um sobrenome muito comum, ou o nome do município) e ver se retorna alguma coisa. No catálogo, só os volumes indexados têm o ícone "Pesquisar transcrições de textos completos".
+
+**Erro não é zero.** A mensagem "Faça sua busca novamente / Inclua o sobrenome" é falha intermitente do site, não resultado vazio. Esperar alguns segundos e repetir. Só conta como zero a tela "Não foi encontrado nenhum resultado".
+
+**Vários termos juntos são combinados com OU.** Para contar um nome, buscar só o nome. Repetir com as grafias que a transcrição automática produz: *Innocencia*, *Junocencia*, *Jnnocencia*.
 
 **Catálogo:** busca por lugar → facetas de assunto → números de filme/DGS.
 
@@ -20,7 +24,9 @@ Método: contar ocorrências com termo largo (só o sobrenome, ou só o nome pr�
 
 **APERS — Arquivo Público do Estado do Rio Grande do Sul** · *verificado em 24/12/2026*
 
-`buscadocumentos.apers.rs.gov.br`. Acervo indexado e em boa parte **não digitalizado**: a plataforma mostra metadados e caixa de seleção, nada mais. Pesquisa **só presencial, com agendamento**.
+`buscadocumentos.apers.rs.gov.br`. Acervo indexado e em boa parte **não digitalizado**: a plataforma mostra metadados e caixa de seleção, nada mais. O que não foi digitalizado é **só presencial, com agendamento**.
+
+**Antes de tratar um fundo do APERS como presencial, procurar no catálogo do FamilySearch** pelo município, no assunto "Slavery and bondage". Parte dos livros de tabelionato foi digitalizada em 2011 e está online — é o caso de [Alegrete](alegrete.md).
 
 - Sala de Pesquisa: `saladepesquisa@spgg.rs.gov.br`, (51) 3288-1375
 - O endereço antigo, em `@planejamento`, está morto — correspondência enviada para lá não chega.
@@ -29,19 +35,7 @@ Publica gratuitamente os *Catálogos Seletivos Documentos da Escravidão* (Inven
 
 Quando o documento é presencial e você não pode ir: ver [bibliografia como instrumento](../metodo/bibliografia-como-instrumento.md).
 
-**Arquivo Diocesano de Uruguaiana — livros paroquiais de Alegrete** · *verificado em 24/12/2026*
-
-Todos online via FamilySearch.
-
-| Acervo | DGS |
-|---|---|
-| Batismos de escravos 1844-1862 (filme 1284881 it. 2) | 4016051 |
-| Batismos 1869-1875 e 1875-1879 (inclui escravos e filhos livres de escravas) | 4005647 |
-| Casamentos livres 1820-1845 / escravos 1845-1860 | 4005650 |
-| Óbitos 1854-1889 (cobre também Uruguaiana) | 4005652 |
-| Óbitos 1889-1908 | **pendência** — ainda não identificado |
-
-O DGS 4005656 foi testado para os Óbitos 1889-1908 e **não serve**: aquele grupo é de São Patrício / Itaqui. Quem identificar o correto, abra uma issue.
+**Alegrete** — livros de tabelionato com cartas de alforria, livros paroquiais, registro civil e bibliografia: ver [`alegrete.md`](alegrete.md).
 
 ## São Paulo
 

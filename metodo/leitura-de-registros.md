@@ -10,6 +10,6 @@
 
 **Testamento, inventário e ação sumária** do mesmo nome e comarca costumam vir em conjunto. Pedir os três: o inventário arrola bens, o testamento declara vontade e às vezes reconhece filhos, e a sumária registra disputa — e disputa de herança é onde filiação não reconhecida aparece.
 
-**Padrinhos importam.** Em batismo, padrinho e madrinha indicam rede social e com frequência parentesco. Padrinho livre ou forro em batismo de criança escravizada é pista forte.
+**Padrinhos importam.** Em batismo, padrinho e madrinha indicam rede social e com frequência parentesco. Padrinho livre ou forro em batismo de criança escravizada é pista forte. Anotar também as testemunhas: quando o sobrenome falha, os nomes que se repetem na rede de compadrio ajudam a identificar a família.
 
 **O declarante do óbito.** O registro de óbito traz quem declarou. Genro, vizinho e funcionário do hospital repetem o que ouviram; filho e cônjuge sabem mais. A confiabilidade da filiação declarada depende disso, e o nome do declarante está no documento — anotar.

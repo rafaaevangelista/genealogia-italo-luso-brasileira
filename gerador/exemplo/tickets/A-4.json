@@ -1,0 +1,16 @@
+{
+  "ahnentafel": 4,
+  "name": "Avô Exemplo",
+  "sex": "M",
+  "status": "em_pesquisa",
+  "evidence": "C",
+  "death": {
+    "date": "1960",
+    "place": "Cidade, UF",
+    "evidence": "C",
+    "source": "filiação declarada no óbito, 40 anos após o fato"
+  },
+  "missing": "O óbito de 1960 nomeia os pais, mas é tardio. Procurar o batismo, que é anterior e mais próximo do fato.",
+  "notes": "Exemplo de conflito entre registro tardio e registro anterior.",
+  "same_person_as": []
+}

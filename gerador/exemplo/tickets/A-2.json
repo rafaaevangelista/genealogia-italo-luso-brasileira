@@ -1,0 +1,8 @@
+{
+  "ahnentafel": 2,
+  "name": "Pai Exemplo",
+  "sex": "M",
+  "status": "confirmado",
+  "evidence": "A",
+  "father": 4
+}

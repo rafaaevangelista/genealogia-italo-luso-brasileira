@@ -8,6 +8,6 @@ Para quem usa um agente de IA com suporte a *skills*. É conveniência: todo o c
 ./build-skill.sh
 ```
 
-Gera `genealogia-luso-brasileira.skill` na raiz do repositório (um zip), com `SKILL.md`, as referências copiadas e o gerador.
+Gera `genealogia-luso-brasileira-v<versão>.skill` na raiz do repositório (um zip), com `SKILL.md`, as referências copiadas, o gerador e as fichas de exemplo. O número da versão está em [`VERSION`](VERSION); aumentar a cada mudança publicada. No pacote, os links entre `metodo/` e `acervos/` são ajustados para a pasta única `referencias/`.
 
 O nome interno do *skill* é `genealogia-luso-brasileira`, sem o "ítalo" do nome do repositório, por compatibilidade com instalações existentes.

@@ -17,7 +17,7 @@ Quase toda a documentação e o ferramental de genealogia disponíveis hoje fora
 
 **[`acervos/`](acervos/)** — onde estão os documentos, com o que já foi verificado e quando.
 
-- [Brasil](acervos/brasil.md) · [Registros de pessoas escravizadas](acervos/brasil-escravidao.md) · [Campinas](acervos/campinas-escravidao.md) · [Portugal](acervos/portugal.md) · [Itália](acervos/italia.md)
+- [Brasil](acervos/brasil.md) · [Registros de pessoas escravizadas](acervos/brasil-escravidao.md) · [Alegrete](acervos/alegrete.md) · [Campinas](acervos/campinas-escravidao.md) · [Portugal](acervos/portugal.md) · [Itália](acervos/italia.md)
 
 A seção da Itália traz um teste de dez segundos que diz se um comune tem nomes indexados no Antenati ou se é folhear ano a ano, e a armadilha de jurisdição que manda metade das pesquisas ao arquivo errado.
 

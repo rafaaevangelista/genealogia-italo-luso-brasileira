@@ -1,0 +1,15 @@
+{
+  "ahnentafel": 1,
+  "name": "Probando Exemplo",
+  "sex": "M",
+  "status": "confirmado",
+  "evidence": "A",
+  "birth": {
+    "date": "1970-01-01",
+    "place": "Cidade, UF",
+    "evidence": "A",
+    "source": "registro civil"
+  },
+  "father": 2,
+  "mother": 3
+}

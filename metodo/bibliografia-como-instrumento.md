@@ -4,7 +4,7 @@
 
 Historiadores que escrevem sobre escravidão, migração ou uma região específica trabalharam os mesmos arquivos que você precisa, e publicam **nomes**: em tabelas, apêndices nominais, notas de rodapé e transcrições no corpo do texto. Uma tese que trabalhou um fundo não digitalizado é o melhor substituto remoto que existe para esse fundo.
 
-Isso resolve o caso APERS: o acervo é indexado mas só presencial. Uma dissertação que leu aqueles inventários cita caixa, maço e nome. Você não pode abrir o documento, mas pode ler quem o abriu.
+Isso ajuda no caso do APERS, em que muita coisa está indexada mas só se consulta presencialmente. Uma dissertação que leu aqueles inventários cita caixa, maço e nome. Você não pode abrir o documento, mas pode ler quem o abriu.
 
 ## O que se encontra na bibliografia
 
@@ -27,6 +27,18 @@ Isso resolve o caso APERS: o acervo é indexado mas só presencial. Uma disserta
 Buscar por **topônimo mais tipo de fonte**, não por sobrenome: "Alegrete inventários escravidão", "Campanha gaúcha cativos século XIX". O sobrenome do seu ancestral quase nunca está no título ou no resumo, mas está no PDF — então depois de localizar a tese, buscar o sobrenome **dentro** do arquivo.
 
 Teses em PDF são pesquisáveis por texto. Baixar e procurar o nome, as variantes de grafia e o nome do escravizador, se conhecido.
+
+## Roteiro por município
+
+Fazer uma vez para cada município e período em pesquisa, **logo que o município aparece**, antes de partir para colaterais:
+
+1. Buscar teses, dissertações e artigos por **município + tipo de fonte + período**. Ler as referências dos que forem achados para chegar aos seguintes.
+2. Baixar o PDF e extrair o texto com `pdftotext -layout`. Conferir quais páginas vieram vazias: são imagem e precisam ser lidas à parte.
+3. Procurar no texto o nome do ancestral e suas grafias; **cônjuges, padrinhos e testemunhas**; o escravizador; e os termos `Filme`, `DGS`, `familysearch.org`, `Livro`, `maço`, `estante`.
+4. Registrar três coisas separadas: **pessoas** (nível C, com página), **coordenadas de arquivo** (vão para o campo `missing` do ticket) e **números de filme** (testar no FamilySearch).
+5. Anotar também o que **não** foi achado. Nome ausente de uma tese não diz nada sobre a pessoa: o autor publica exemplos, não o fundo inteiro.
+
+Exemplo de resultado desse roteiro: [Alegrete](../acervos/alegrete.md).
 
 ## Como isso entra no ticket
 

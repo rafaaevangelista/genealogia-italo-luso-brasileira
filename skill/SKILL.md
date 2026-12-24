@@ -28,7 +28,8 @@ Detalhe completo, com a numeração Ahnentafel e a ressalva do colapso de pedigr
 
 Ler a referência que corresponde ao caso:
 
-- `referencias/brasil.md` — a técnica de busca em texto integral por DGS no FamilySearch, que é o que mais rende; APERS; Alegrete; Campinas; imigração.
+- `referencias/brasil.md` — a técnica de busca em texto integral por DGS no FamilySearch, que é o que mais rende; APERS; Campinas; imigração.
+- `referencias/alegrete.md` — livros de tabelionato com cartas de alforria, paroquiais, registro civil e bibliografia.
 - `referencias/brasil-escravidao.md` — **ler a abertura antes de qualquer busca sobre ancestral escravizado.** Há um ponto de método que inverte a genealogia convencional: a chave de busca costuma ser o nome do escravizador, não o do ancestral.
 - `referencias/portugal.md` e `referencias/italia.md`.
 - `referencias/bibliografia-como-instrumento.md` — como alcançar acervo que não se pode visitar.
@@ -37,6 +38,18 @@ Ler a referência que corresponde ao caso:
 - `referencias/pistas-da-web.md` — o que extrair de árvore alheia sem importar erro.
 - `referencias/leitura-de-registros.md` — armadilhas na leitura do documento.
 - `referencias/dna.md` — se houver dado genético envolvido.
+
+## Busca no FamilySearch: três cuidados
+
+- **Resultado zero só vale se o volume tem texto integral.** Conferir no catálogo o ícone "Pesquisar transcrições de textos completos".
+- **Erro não é zero.** "Faça sua busca novamente / Inclua o sobrenome" é falha do site: esperar e repetir.
+- **Toda ocorrência é pista, não achado.** Abrir sempre a imagem. Repetir a busca com as grafias que a transcrição automática produz.
+
+Antes de tratar um fundo do APERS como só presencial, procurar o município no catálogo do FamilySearch, assunto "Slavery and bondage".
+
+## Bibliografia: etapa automática
+
+Na primeira vez que um município aparece, fazer o roteiro de `referencias/bibliografia-como-instrumento.md` **sem esperar que a pessoa peça ou mande os PDFs**. Se um site não puder ser baixado daqui, dar o título e o link e pedir o arquivo, sem parar o resto. Dizer também o que não foi achado.
 
 ## Gerador de árvore
 
@@ -54,7 +67,7 @@ Gera HTML autocontido e CSV. A árvore é colorida **por nível de evidência**,
 2. Rodar o gerador e olhar as cores: C, D e E são a fila.
 3. Identificar os bloqueantes — os que travam mais ancestrais acima.
 4. Para cada um: localizar o acervo → verificar se tem texto integral → buscar → **abrir a imagem** → transcrever → anexar fonte com nível.
-5. Quando o registro direto falta: virar para colateral (filhos, netos e irmãos do alvo, procurando menção ao nome dos pais) e para a bibliografia.
+5. Quando o registro direto falta: virar para colateral (filhos, netos e irmãos do alvo, procurando menção ao nome dos pais) e para os padrinhos e testemunhas que se repetem. A bibliografia do município já deve ter sido varrida antes.
 6. Ao fim de cada onda, reler os tickets de nível C ou pior e declarar o que ainda é hipótese.
 
 ## Nunca

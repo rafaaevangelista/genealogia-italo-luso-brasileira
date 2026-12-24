@@ -1,0 +1,25 @@
+{
+  "ahnentafel": 3,
+  "name": "Mãe Exemplo",
+  "sex": "F",
+  "status": "confirmado",
+  "evidence": "B",
+  "aka": [
+    "Mae Exemplo",
+    "M. Exemplo"
+  ],
+  "birth": {
+    "date": "1945",
+    "place": "Vila, UF",
+    "evidence": "B",
+    "source": "índice, imagem não aberta"
+  },
+  "sources": [
+    {
+      "tier": "B",
+      "cite": "FamilySearch XXXX-XXX",
+      "url": "https://www.familysearch.org/tree/person/details/XXXX-XXX"
+    }
+  ],
+  "missing": "Abrir a imagem do assento para subir de B para A."
+}

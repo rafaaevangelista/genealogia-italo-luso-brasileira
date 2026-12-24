@@ -53,5 +53,5 @@ O campo **`missing`** é o que organiza o trabalho: nele vai, em uma frase, o qu
 2. Rodar o [gerador](../gerador/README.md) e olhar as cores: C, D e E são a fila.
 3. Identificar os bloqueantes — os que travam mais ancestrais acima.
 4. Para cada um: localizar o acervo no catálogo → verificar se tem texto integral → buscar → **abrir a imagem** → transcrever → anexar a fonte com seu nível.
-5. Quando o registro direto falta: virar para colateral (registros dos filhos, netos e irmãos do alvo, procurando menção ao nome dos pais) e para a [bibliografia](bibliografia-como-instrumento.md), que pode ter lido o que você não alcança.
+5. Quando o registro direto falta: virar para colateral (registros dos filhos, netos e irmãos do alvo, procurando menção ao nome dos pais) e para os padrinhos e testemunhas que se repetem. A varredura da [bibliografia](bibliografia-como-instrumento.md) do município vem **antes** disso, logo na primeira vez que ele aparece.
 6. Ao fim de cada onda, reler os tickets de nível C ou pior e declarar explicitamente o que ainda é hipótese.
