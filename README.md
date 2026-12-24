@@ -19,6 +19,8 @@ Quase toda a documentação e o ferramental de genealogia disponíveis hoje fora
 
 - [Brasil](acervos/brasil.md) · [Registros de pessoas escravizadas](acervos/brasil-escravidao.md) · [Campinas](acervos/campinas-escravidao.md) · [Portugal](acervos/portugal.md) · [Itália](acervos/italia.md)
 
+A seção da Itália traz um teste de dez segundos que diz se um comune tem nomes indexados no Antenati ou se é folhear ano a ano, e a armadilha de jurisdição que manda metade das pesquisas ao arquivo errado.
+
 **[`gerador/`](gerador/)** — ferramenta em Node, sem dependências, que lê fichas de ancestrais em JSON e gera um site de árvore e um CSV. A árvore é colorida **por nível de evidência**, de modo que se vê onde ela é frágil. [Como usar](gerador/README.md).
 
 **[`skill/`](skill/)** — empacotamento para quem usa um agente de IA com suporte a *skills*. É uma conveniência, não o centro: o conteúdo de `metodo/` e `acervos/` é markdown comum e se lê sem ferramenta nenhuma.
