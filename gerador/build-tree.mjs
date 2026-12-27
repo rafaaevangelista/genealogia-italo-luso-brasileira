@@ -30,7 +30,7 @@ const TIER_LABEL = {
   A: "A — registro primário, imagem lida",
   B: "B — primário por índice/HTR, imagem não aberta",
   C: "C — secundário ou tardio",
-  D: "D — árvore de terceiro sem fonte",
+  D: "D — árvore de terceiro ou compilação antiga, com fonte citada",
   E: "E — hipótese ou tradição familiar",
 };
 
