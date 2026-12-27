@@ -31,7 +31,7 @@ const TIER_LABEL = {
   B: "B — primário por índice/HTR, imagem não aberta",
   C: "C — secundário ou tardio",
   D: "D — árvore de terceiro ou compilação antiga, com fonte citada",
-  E: "E — hipótese ou tradição familiar",
+  E: "E — hipótese própria, tradição familiar ou árvore sem fonte",
 };
 
 function parseArgs(argv) {
