@@ -30,7 +30,7 @@ Ler a referência que corresponde ao caso:
 
 - `referencias/brasil.md` — a técnica de busca em texto integral por DGS no FamilySearch, que é o que mais rende; APERS; Campinas; imigração. **Na Hospedaria de São Paulo, muitos dependentes estão no índice sem sobrenome:** ler a seção antes de concluir que a pessoa não consta.
 - `referencias/alegrete.md` — livros de tabelionato com cartas de alforria, paroquiais, registro civil e bibliografia.
-- `referencias/brasil-escravidao.md` — **ler a abertura antes de qualquer busca sobre ancestral escravizado.** Há um ponto de método que inverte a genealogia convencional: a chave de busca costuma ser o nome do escravizador, não o do ancestral.
+- `referencias/brasil-escravidao.md` — **ler a abertura antes de qualquer busca sobre ancestral escravizado.** Há um ponto de método que inverte a genealogia convencional: a chave de busca costuma ser o nome do escravizador, não o do ancestral. Tem também passaportes entre províncias, alforrias e livros de notas da Bahia, juntas classificadoras de São Paulo, tribunais de justiça e a ordem dos papéis para seguir uma trajetória.
 - `referencias/portugal.md` e `referencias/italia.md`.
 - `referencias/argentina.md` — listas de entrada no porto de Buenos Aires (CEMLA e Archivo General de la Nación). **Consultar quando a chegada de um imigrante não aparece em Santos nem na Hospedaria.** A base do CEMLA exige CAPTCHA: indicar à pessoa as grafias e os períodos a testar, sem automatizar. Homônimo não é ancestral: a identidade fica em E até haver outro elemento de ligação.
 - `referencias/bibliografia-como-instrumento.md` — como alcançar acervo que não se pode visitar.
