@@ -20,7 +20,9 @@ Catálogo **1976987** do FamilySearch, no assunto "Slavery and bondage". São ce
 | 1º Tabelionato, livros 6-10B | 1872-1884 | 5345919 |
 | "Documentos da Escravidão", 1A-2B | — | 5345925 a 5345928 — só imagem, **sem texto integral** |
 
-**Pendência:** o livro 5 de registros diversos do 1º Tabelionato (c. 1858-1872) não foi localizado no catálogo. Conferir no Catálogo Seletivo de Cartas de Liberdade do APERS.
+**Antes de folhear, ler o catálogo.** O volume 1 das *Cartas de Liberdade* do APERS ([PDF, na página dos tabelionatos](https://www.apers.rs.gov.br/acervo-tabelionatos)) resume as alforrias de Alegrete nas páginas 19 a 61, livro por livro, com nome, cor, senhor, datas e página. Verificado em 27/12/2026.
+
+**Pendência:** o livro 5 de registros diversos do 1º Tabelionato (c. 1858-1872) não foi localizado no catálogo do FamilySearch **e também não consta no catálogo do APERS**, que passa do livro 4 (1855-1858) para o 6 (1872-1873). Uma alforria registrada nesse livro não apareceria em nenhum dos dois: não achar alguém ali, nesse período, não prova que não houve carta.
 
 ## Livros paroquiais (Arquivo Diocesano de Uruguaiana)
 
@@ -50,7 +52,7 @@ Todos online via FamilySearch.
 
 ## Centro de Pesquisa e Documentação de Alegrete (CEPAL)
 
-- **Livro de classificação dos escravos para o Fundo de Emancipação**, 1873-1875: 2.620 pessoas, com o nome do senhor.
+- **Livro de classificação dos escravos para o Fundo de Emancipação**, 1873-1875: 2.620 pessoas. Dá nome, matrícula, cor, idade, estado civil, profissão, número de pessoas da família classificadas e nome do senhor. Não dá naturalidade nem filiação, e dez páginas estão danificadas (Matheus, 2013).
 - Transcrição do livro de batismos de filhos de mulheres escravizadas, 1871-1885.
 
 ## Bibliografia

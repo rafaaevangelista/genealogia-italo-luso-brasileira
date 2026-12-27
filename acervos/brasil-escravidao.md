@@ -60,8 +60,9 @@ Terceira: sobrenomes devocionais (da Paixão, dos Santos, da Conceição, de Jes
 
 ## São Paulo
 
-**APESP, Projeto Memória da Escravidão** · *página lida em 27/12/2026; a busca de teste não devolveu lista* — [base com 4.088 registros](https://web.arquivoestado.sp.gov.br/web/digitalizado/textual/memoria_escravidao), de 1764 a 1905. Cerca de metade foi produzida pelas **juntas classificadoras**, que escolhiam quem seria libertado pelo Fundo de Emancipação. Há também cartas de liberdade, passaportes, certidões e correspondência sobre fugas e tráfico.
+**APESP, Projeto Memória da Escravidão** · *página lida em 27/12/2026; a busca não foi testada, porque exige cadastro e login* — [base com 4.088 registros](https://web.arquivoestado.sp.gov.br/web/digitalizado/textual/memoria_escravidao), de 1764 a 1905. Cerca de metade foi produzida pelas **juntas classificadoras**, que escolhiam quem seria libertado pelo Fundo de Emancipação. Há também cartas de liberdade, passaportes, certidões e correspondência sobre fugas e tráfico.
 
+- **Exige login.** Sem ele, a página avisa ou volta sem lista nenhuma: não confundir com resultado zero.
 - Busca por palavra-chave, instituição, localidade, tipo de documento e período. **Começar pela localidade:** a lista inclui, entre muitas outras, Campinas, Amparo, Itu, Jundiaí e Mogi Mirim.
 - A base descreve documentos, não pessoas. Um rol de classificação pode ter dezenas de nomes que a busca não encontra: abrir a imagem.
 - O próprio arquivo avisa que é uma pequena seleção do que existe e que as descrições podem divergir do Guia do Acervo. Busca vazia aqui não diz nada sobre o fundo.
@@ -99,6 +100,17 @@ Processo judicial é a fonte em que a pessoa escravizada mais tem voz própria, 
 **APERS** — `buscadocumentos.apers.rs.gov.br`. Indexado, em boa parte **não digitalizado**; o que não foi digitalizado é **só presencial, com agendamento**. Antes de concluir que um fundo é presencial, procurar o município no catálogo do FamilySearch, assunto "Slavery and bondage": parte dos livros de tabelionato está online, como os de [Alegrete](alegrete.md). Sala de Pesquisa: `saladepesquisa@spgg.rs.gov.br`, (51) 3288-1375. O endereço antigo `@planejamento` está morto. Publica de graça os *Catálogos Seletivos Documentos da Escravidão*: Inventários (vols. 1-4), Processos Crimes e Testamentos — esses catálogos são nominais e consultáveis remotamente, mesmo quando o documento não é.
 
 Quando o documento é presencial e você não pode ir: ver [bibliografia como instrumento](../metodo/bibliografia-como-instrumento.md). Uma tese que trabalhou aquele fundo é o melhor substituto remoto que existe.
+
+**Começar pelos catálogos em PDF do APERS** · *verificado em 27/12/2026* — trazem um resumo de cada documento, com nomes, e dispensam a visita para saber se há algo:
+
+- [Tabelionatos](https://www.apers.rs.gov.br/acervo-tabelionatos): *Cartas de Liberdade* (Alegrete está no volume 1) e *Compra e Venda de Escravos*, dois volumes cada.
+- [Judiciário](https://www.apers.rs.gov.br/acervo-judiciario): *Inventários* (quatro volumes), *Testamentos*, *Processos Crimes* e *Escravidão, Liberdade e Tutela*.
+
+Baixar o PDF e procurar dentro dele, no texto. Três cuidados:
+
+1. A grafia foi modernizada: procurar *Inocência*, não *Innocencia*. Nomes de família variam (*Vale* e *Valle*).
+2. O verbete da carta de liberdade dá o senhor, a data, o livro e a página, e às vezes o número de matrícula. **Com o nome do senhor, voltar aos batismos** e procurar por ele: é o que permite confirmar ou derrubar a hipótese.
+3. Só estão ali as alforrias registradas em cartório. Quem foi libertado na pia batismal, em testamento ou pela lei de 1888 pode não aparecer.
 
 ## Do batismo à trajetória
 
