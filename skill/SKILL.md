@@ -35,7 +35,7 @@ Ler a referência que corresponde ao caso:
 - `referencias/argentina.md` — listas de entrada no porto de Buenos Aires (CEMLA e Archivo General de la Nación). **Consultar quando a chegada de um imigrante não aparece em Santos nem na Hospedaria.** A base do CEMLA exige CAPTCHA: indicar à pessoa as grafias e os períodos a testar, sem automatizar. Homônimo não é ancestral: a identidade fica em E até haver outro elemento de ligação.
 - `referencias/bibliografia-como-instrumento.md` — como alcançar acervo que não se pode visitar.
 - `referencias/busca-em-instrumentos-de-pesquisa.md` — **a busca do catálogo de um arquivo procura em descrições, não no conteúdo.** Os instrumentos de pesquisa costumam ser PDFs com OCR indexado por buscadores externos: busca restrita ao domínio acha nome que o catálogo não acha.
-- `referencias/campinas-escravidao.md` — fundo judiciário do CMU (50 mil processos), meia sisa, ações de liberdade, Gazeta de Campinas.
+- `referencias/campinas-escravidao.md` — fundo judiciário do CMU (50 mil processos), meia sisa, ações de liberdade, maços de população, registro de terras, alforria condicional, Gazeta de Campinas.
 - `referencias/pistas-da-web.md` — o que extrair de árvore alheia sem importar erro.
 - `referencias/leitura-de-registros.md` — armadilhas na leitura do documento.
 - `referencias/dna.md` — se houver dado genético envolvido.
