@@ -1,5 +1,6 @@
 # saída do gerador
 site/
+site-privado/
 *.skill
 
 # dados de pesquisa pessoal — nunca versionar

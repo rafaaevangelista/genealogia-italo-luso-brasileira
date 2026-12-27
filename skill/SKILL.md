@@ -59,7 +59,7 @@ Na primeira vez que um município aparece, fazer o roteiro de `referencias/bibli
 node scripts/build-tree.mjs --tickets ./tickets --media ./media --out ./site --title "Árvore"
 ```
 
-Gera HTML autocontido e CSV. A árvore é colorida **por nível de evidência**, o que torna visível onde ela é frágil. Clicar em alguém abre a ficha com fontes, transcrições e o campo `missing` — que é a fila de trabalho. Valida e reporta ficha sem nível, nível fora da escala, sexo em conflito com a posição, ramo órfão, referência a número inexistente e JSON inválido.
+Gera HTML autocontido e CSV. A árvore é colorida **por nível de evidência**, o que torna visível onde ela é frágil. Clicar em alguém abre a ficha com fontes, transcrições e o campo `missing` — que é a fila de trabalho. Quem pode estar vivo sai oculto por padrão; `--incluir-vivos` gera a versão completa em `site-privado/`, que **nunca** se publica. Valida e reporta data impossível, ficha sem nível, nível fora da escala, sexo em conflito com a posição, ramo órfão, referência a número inexistente e JSON inválido.
 
 ## Fluxo
 
@@ -67,8 +67,9 @@ Gera HTML autocontido e CSV. A árvore é colorida **por nível de evidência**,
 2. Rodar o gerador e olhar as cores: C, D e E são a fila.
 3. Identificar os bloqueantes — os que travam mais ancestrais acima.
 4. Para cada um: localizar o acervo → verificar se tem texto integral → buscar → **abrir a imagem** → transcrever → anexar fonte com nível.
-5. Quando o registro direto falta: virar para colateral (filhos, netos e irmãos do alvo, procurando menção ao nome dos pais) e para os padrinhos e testemunhas que se repetem. A bibliografia do município já deve ter sido varrida antes.
-6. Ao fim de cada onda, reler os tickets de nível C ou pior e declarar o que ainda é hipótese.
+5. **Registrar toda busca em `searches[]`, inclusive a que deu em nada**, com lugar, referência, período, termos e método. Antes de buscar, ler as que já estão na ficha. Esquema em `referencias/gerador.md`.
+6. Quando o registro direto falta: virar para colateral (filhos, netos e irmãos do alvo, procurando menção ao nome dos pais) e para os padrinhos e testemunhas que se repetem. A bibliografia do município já deve ter sido varrida antes.
+7. Ao fim de cada onda, reler os tickets de nível C ou pior e declarar o que ainda é hipótese.
 
 ## Nunca
 

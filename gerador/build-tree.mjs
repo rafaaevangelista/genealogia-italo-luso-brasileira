@@ -16,10 +16,13 @@
 // Sem dependências. Uso:
 //   node build-tree.mjs --tickets ./tickets --media ./media --out ./site
 //
+// Por padrão, quem pode estar vivo sai sem nome, datas, fontes nem imagens.
+// --incluir-vivos gera a versão completa, só para uso privado.
+//
 // Um ticket por ancestral, em tickets/A-<n>.json, numeração Ahnentafel
 // (pai de n = 2n, mãe de n = 2n+1). Ver SKILL.md para o esquema de campos.
 
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, statSync } from "node:fs";
 import { join, basename, extname } from "node:path";
 
 const TIERS = ["A", "B", "C", "D", "E"];
@@ -32,16 +35,26 @@ const TIER_LABEL = {
 };
 
 function parseArgs(argv) {
-  const out = { tickets: "./tickets", media: "./media", out: "./site", title: "Árvore" };
+  const out = { tickets: "./tickets", media: "./media", out: "", title: "Árvore", ano: String(new Date().getFullYear()) };
+  let vivos = false;
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
     if (a.startsWith("--")) {
       const k = a.slice(2);
-      if (k in out) out[k] = argv[++i];
-      else if (k === "help") { console.log("--tickets --media --out --title"); process.exit(0); }
+      if (k === "incluir-vivos") vivos = true;
+      else if (k in out) {
+        out[k] = argv[++i];
+        if (out[k] === undefined) { console.error(`falta o valor de ${a}`); process.exit(1); }
+      }
+      else if (k === "help") { console.log("--tickets --media --out --title --ano --incluir-vivos"); process.exit(0); }
       else { console.error(`flag desconhecida: ${a}`); process.exit(1); }
     }
   }
+  out.ano = Number(out.ano);
+  if (!Number.isInteger(out.ano) || out.ano < 1000 || out.ano > 9999) { console.error("--ano precisa ser um ano com quatro algarismos"); process.exit(1); }
+  out.incluirVivos = vivos;
+  // Pastas diferentes, para que a versão completa não seja publicada por engano.
+  if (!out.out) out.out = vivos ? "./site-privado" : "./site";
   return out;
 }
 
@@ -75,6 +88,204 @@ function addMedia(people, mediaDir) {
     p._media = [...new Set([...declared, ...byPrefix])];
   }
 }
+
+// ---------------------------------------------------------------- datas
+
+const ROMAN = { XV: 15, XVI: 16, XVII: 17, XVIII: 18, XIX: 19, XX: 20, XXI: 21 };
+
+// Converte uma data escrita livremente em faixa de anos { min, max }. Devolve null se não houver ano.
+// "c. 1850" = 1845-1855; "antes de 1850" não tem mínimo; "depois de 1850" não tem máximo.
+function yearRange(value) {
+  const t = String(value ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const years = [];
+  for (const m of t.matchAll(/(?<!\d)(1\d{3}|20\d{2})(?!\d)(?:\/(\d{2})(?!\d))?/g)) {
+    const y = Number(m[1]);
+    years.push(y);
+    if (m[2] && Number(m[2]) === (y + 1) % 100) years.push(y + 1); // 1750/51
+  }
+  for (const m of t.matchAll(/(?<!\d)(1\d|20)(\d{2})[-–](\d{2})(?![\d-])/g)) // 1850-60
+    if (Number(m[3]) > 12 && Number(m[3]) > Number(m[2])) years.push(Number(m[1] + m[3]));
+  if (!years.length) {
+    const c = t.match(/\b(?:seculo|sec\.?)\s+([xvi]+)\b/);
+    const n = c && ROMAN[c[1].toUpperCase()];
+    return n ? { min: (n - 1) * 100, max: n * 100 } : null;
+  }
+  let min = Math.min(...years), max = Math.max(...years);
+  if (/\b(?:decada|anos)\b/.test(t) || /\d0s\b/.test(t)) max += 9;
+  if (/\b(?:c|ca|cerca|circa|aprox\w*|por volta|about|abt)\b|~|\?/.test(t)) { min -= 5; max += 5; }
+  if (/\b(?:antes|ate|before|bef)\b/.test(t)) min = -Infinity;
+  if (/\b(?:depois|apos|a partir|desde|after|aft)\b/.test(t)) max = Infinity;
+  return { min, max };
+}
+
+const when = (e) => (e && typeof e === "object" ? yearRange(e.date) : null);
+
+// Compara anos, não dias. Só acusa o que continua impossível (ou muito improvável)
+// na leitura mais favorável das datas aproximadas.
+function auditDates(people) {
+  const issues = [];
+  const add = (nums, text) => issues.push({ nums, text });
+  for (const [n, p] of people) {
+    for (const [k, label] of [["birth", "nascimento"], ["marriage", "casamento"], ["death", "óbito"]]) {
+      const d = p[k]?.date;
+      if (d && /\d/.test(String(d)) && !yearRange(d)) add([n], `A-${n}: data de ${label} "${d}" sem ano de quatro algarismos, não conferida`);
+    }
+    const b = when(p.birth), m = when(p.marriage), d = when(p.death);
+    if (b && d && b.min > d.max) add([n], `A-${n}: nascimento posterior ao óbito`);
+    if (b && d && d.min - b.max > 110) add([n], `A-${n}: teria vivido mais de 110 anos`);
+    if (b && m && m.max - b.min < 12) add([n], `A-${n}: casamento antes dos 12 anos de idade ou antes do nascimento`);
+    if (m && d && m.min > d.max) add([n], `A-${n}: casamento posterior ao óbito`);
+    if (n > 1) {
+      const c = Math.floor(n / 2), cb = when(people.get(c)?.birth), mother = n % 2 === 1;
+      const who = mother ? "mãe" : "pai", old = mother ? 55 : 80;
+      if (cb && b && cb.max - b.min < 12) add([n, c], `A-${n}: ${who} de A-${c} com menos de 12 anos (ou ainda não nascido) no nascimento`);
+      if (cb && b && cb.min - b.max > old) add([n, c], `A-${n}: ${who} de A-${c} com mais de ${old} anos no nascimento, muito improvável`);
+      if (cb && d && cb.min > d.max + (mother ? 0 : 1)) add([n, c], `A-${n}: ${who} de A-${c}, que nasceu depois da morte ${mother ? "dela" : "dele"}`);
+    }
+    for (const x of p.same_person_as || []) {
+      const q = people.get(Number(x));
+      if (!q) continue;
+      const recip = (q.same_person_as || []).map(Number).includes(n);
+      if (recip && Number(x) < n) continue; // já conferido pelo outro lado
+      for (const [k, label] of [["birth", "nascimento"], ["death", "óbito"]]) {
+        const r1 = when(p[k]), r2 = when(q[k]);
+        if (r1 && r2 && (r1.min > r2.max || r2.min > r1.max)) add([n, Number(x)], `A-${n} e A-${x}: marcados como a mesma pessoa, com datas de ${label} incompatíveis`);
+      }
+    }
+  }
+  return issues;
+}
+
+// ---------------------------------------------------------------- pessoas vivas
+
+const LIVING_YEARS = 110;
+const MIN_PARENT_AGE = 12;
+
+// Óbito só conta como prova com ano, lugar ou fonte, e nunca com nível E (hipótese).
+function deathProved(p) {
+  const d = p.death;
+  if (!d || typeof d !== "object" || d.evidence === "E") return false;
+  const known = (v) => {
+    const t = String(v ?? "").trim();
+    return t !== "" && !/^(?:\?+|-+|s\.?\s?d\.?|n\/?[ac]|nao .*|não .*|desconhecid.*|ignorad.*|viv[oa].*|em vida.*|sem .*)$/i.test(t);
+  };
+  if (/\bviv[oa]s?\b|em vida/i.test(String(d.date ?? ""))) return false;
+  return !!yearRange(d.date) || known(d.place) || known(d.source);
+}
+
+// Quem pode estar vivo: sem óbito comprovado e possivelmente nascido há menos de 110 anos.
+// Sem data própria, o limite vem do filho (nascimento menos 12 anos), geração a geração.
+// living: true e living: false na ficha prevalecem sobre o cálculo; true vence em caso de conflito.
+function findLiving(people, year) {
+  const root = new Map([...people.keys()].map((n) => [n, n]));
+  const find = (n) => { while (root.get(n) !== n) n = root.get(n); return n; };
+  for (const [n, p] of people) for (const x of p.same_person_as || []) if (people.has(Number(x))) root.set(find(n), find(Number(x)));
+  const groups = new Map();
+  for (const n of people.keys()) { const g = find(n); groups.set(g, [...(groups.get(g) || []), n]); }
+
+  const bound = new Map(); // ano máximo possível de nascimento, por grupo
+  for (const [g, ns] of groups) {
+    let max = year;
+    for (const n of ns) {
+      const p = people.get(n), b = when(p.birth), m = when(p.marriage), d = when(p.death);
+      if (b) max = Math.min(max, b.max);
+      if (m) max = Math.min(max, m.max - MIN_PARENT_AGE);
+      if (d) max = Math.min(max, d.max);
+    }
+    bound.set(g, max);
+  }
+  // Repete até estabilizar, porque o colapso de pedigree liga gerações diferentes.
+  for (let changed = true, i = 0; changed && i <= people.size; i++) {
+    changed = false;
+    for (const n of people.keys()) {
+      const c = Math.floor(n / 2);
+      if (n === 1 || !people.has(c)) continue;
+      const max = bound.get(find(c)) - MIN_PARENT_AGE;
+      if (max < bound.get(find(n))) { bound.set(find(n), max); changed = true; }
+    }
+  }
+  const living = new Set();
+  for (const [g, ns] of groups) {
+    const ps = ns.map((n) => people.get(n));
+    const alive = ps.some((p) => p.living === true) ? true
+      : ps.some((p) => p.living === false) || ps.some(deathProved) ? false
+      : year - bound.get(g) < LIVING_YEARS;
+    if (alive) ns.forEach((n) => living.add(n));
+  }
+  return living;
+}
+
+const fold = (s) => [...s].map((c) => c.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().slice(0, 1) || " ").join("");
+
+// Devolve cópia das fichas sem os dados de quem pode estar vivo. Nos textos dos demais,
+// troca o nome completo dessas pessoas por "[pessoa viva]". Nome incompleto ou apelido
+// solto não é reconhecido: a revisão humana continua necessária.
+function redact(people, living) {
+  const names = new Set(), warnings = [];
+  const deadNames = new Set();
+  for (const [n, p] of people) if (!living.has(n)) for (const x of [p.name, ...(p.aka || [])]) if (x) deadNames.add(fold(String(x).normalize("NFC").trim()));
+  for (const n of living) for (const x of [people.get(n).name, ...(people.get(n).aka || [])]) {
+    const f = fold(String(x ?? "").normalize("NFC").trim());
+    if (!f || !/\s/.test(f)) continue;
+    if (deadNames.has(f)) warnings.push(`A-${n}: homônimo de um falecido; o nome não foi retirado dos textos`);
+    else names.add(f);
+  }
+  const res = [...names].sort((a, b) => b.length - a.length)
+    .map((f) => new RegExp(`(?<![\\p{L}\\p{N}])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+")}(?![\\p{L}\\p{N}])`, "gu"));
+  let hits = new Set();
+  const clean = (v, n) => {
+    if (Array.isArray(v)) return v.map((x) => clean(x, n));
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, clean(x, n)]));
+    if (typeof v !== "string") return v;
+    let chars = v.normalize("NFC");
+    for (const re of res) {
+      const arr = [...chars], f = fold(chars);
+      if (arr.length !== chars.length) { // caractere fora do BMP: índices não coincidem
+        if (re.test(f)) { hits.add(n); chars = "[texto retirado: cita pessoa viva]"; }
+        re.lastIndex = 0;
+        continue;
+      }
+      let out = "", last = 0;
+      for (const m of f.matchAll(re)) { out += chars.slice(last, m.index) + "[pessoa viva]"; last = m.index + m[0].length; hits.add(n); }
+      chars = out + chars.slice(last);
+    }
+    return chars;
+  };
+  const privateMedia = new Set([...living].flatMap((n) => people.get(n)._media || []));
+  const result = new Map();
+  for (const [n, p] of people) {
+    if (living.has(n)) { result.set(n, { ahnentafel: n, name: "Pessoa viva", evidence: p.evidence, _living: true }); continue; }
+    const { name, aka, _media, _file, media, ...rest } = p;
+    result.set(n, { ...clean(rest, n), name, aka, _media: (_media || []).filter((m) => !privateMedia.has(m)) });
+  }
+  if (hits.size) warnings.push(`nome de pessoa viva retirado dos textos de ${[...hits].map((n) => "A-" + n).join(", ")}`);
+  return { people: result, warnings, privateMedia: [...privateMedia] };
+}
+
+// ---------------------------------------------------------------- buscas
+
+const RESULTS = { nada: "nada encontrado", inconclusivo: "inconclusivo", achado: "achado" };
+const METHODS = { imagem: "imagens lidas uma a uma", texto_integral: "texto integral", indice: "índice", catalogo: "catálogo" };
+
+function auditSearches(people) {
+  const issues = [];
+  for (const [n, p] of people) {
+    if (p.searches === undefined) continue;
+    if (!Array.isArray(p.searches)) { issues.push({ nums: [n], text: `A-${n}: searches precisa ser uma lista` }); continue; }
+    p.searches.forEach((s, i) => {
+      const add = (t) => issues.push({ nums: [n], text: `A-${n}, busca ${i + 1}: ${t}` });
+      if (!s || typeof s !== "object") return add("formato inválido");
+      if (!s.where) add("falta dizer onde se buscou (where)");
+      if (!RESULTS[s.result]) add(`resultado "${s.result ?? ""}" fora de ${Object.keys(RESULTS).join(", ")}`);
+      if (s.method && !METHODS[s.method]) add(`método "${s.method}" fora de ${Object.keys(METHODS).join(", ")}`);
+      if (s.result === "nada" && !s.method) add('"nada" sem o método da busca; tratar como inconclusivo');
+      if (s.result === "nada" && s.method === "catalogo") add('"nada" no catálogo não vale para o conteúdo dos documentos; tratar como inconclusivo');
+    });
+  }
+  return issues;
+}
+
+const searchList = (p) => (Array.isArray(p.searches) ? p.searches : []).filter((s) => s && typeof s === "object");
 
 const gen = (n) => Math.floor(Math.log2(n)) + 1;
 
@@ -141,10 +352,24 @@ function toCSV(people) {
       (p.same_person_as || []).map((x) => `A-${x}`).join(" "),
     ]);
   }
+  return csv(rows);
+}
+
+function csv(rows) {
   return rows.map((r) => r.map((c) => {
     const v = String(c ?? "");
     return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
   }).join(",")).join("\n");
+}
+
+function searchesCSV(people) {
+  const rows = [["ahnentafel", "nome", "data_da_busca", "onde", "referencia", "periodo", "termos", "metodo", "resultado", "notas", "url"]];
+  for (const n of [...people.keys()].sort((a, b) => a - b)) {
+    const p = people.get(n);
+    for (const s of searchList(p))
+      rows.push([n, p.name || "", s.date, s.where, s.ref, s.period, [].concat(s.terms ?? []).join(" | "), s.method, s.result, s.notes, s.url]);
+  }
+  return rows.length > 1 ? csv(rows) : null;
 }
 
 function html(people, st, issues, problems, opts) {
@@ -152,6 +377,7 @@ function html(people, st, issues, problems, opts) {
   for (const [n, p] of people) {
     data[n] = {
       n, gen: gen(n), name: p.name || `A-${n} (desconhecido)`, sex: p.sex || (n === 1 ? "" : n % 2 === 0 ? "M" : "F"),
+      living: !!p._living, searches: searchList(p),
       aka: p.aka || [], status: p.status || "", evidence: p.evidence || "",
       birth: evt(p.birth), marriage: evt(p.marriage), death: evt(p.death),
       sources: p.sources || [], missing: p.missing || "", notes: p.notes || "",
@@ -213,7 +439,8 @@ button{font:inherit;font-size:12px;background:var(--card);color:var(--fg);border
 .warn ul{margin:5px 0 0;padding-left:18px}.warn li{margin:1px 0}
 </style></head><body>
 <header><h1>${esc(opts.title)}</h1>
-<div class="sub">${st.total} ancestrais · ${Object.keys(st.byGen).length} gerações${st.collapsed ? ` · ${st.collapsed} com colapso de pedigree` : ""}</div></header>
+<div class="sub">${st.total} ancestrais · ${Object.keys(st.byGen).length} gerações${st.collapsed ? ` · ${st.collapsed} com colapso de pedigree` : ""}${opts.hidden ? ` · ${opts.hidden} pessoa(s) possivelmente viva(s), dados ocultos` : ""}</div></header>
+${opts.incluirVivos && opts.living ? `<div class="warn" style="margin-top:14px"><b>Uso privado.</b> Esta versão inclui dados de ${opts.living} pessoa(s) possivelmente viva(s). Não publicar.</div>` : ""}
 <div class="bar">
   <button onclick="expandAll(1)">expandir tudo</button>
   <button onclick="expandAll(0)">recolher</button>
@@ -228,6 +455,8 @@ ${issues.length || problems.length ? `<div class="warn"><b>${issues.length + pro
 const D=${JSON.stringify(data)};
 const MEDIA=${JSON.stringify(opts.mediaRel)};
 const TL=${JSON.stringify(TIER_LABEL)};
+const RS=${JSON.stringify(RESULTS)},MT=${JSON.stringify(METHODS)};
+const X=s=>String(s??"").replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
 const open=new Set([1]);let sel=null;
 const tc=p=>p&&p.evidence?'var(--'+p.evidence+')':'var(--X)';
 const yr=p=>{const g=e=>e&&e.text?(e.text.match(/\\d{4}/)||[""])[0]:"";const a=g(p.birth),b=g(p.death);return a||b?"("+a+(b?"–"+b:"")+")":""};
@@ -256,6 +485,7 @@ function badge(t){return t?'<span class="tier" style="background:var(--'+t+')" t
 function ev(e){return e?badge(e.tier)+e.text:""}
 function select(n){sel=n;const p=D[n];const o=document.getElementById("det");
  if(!p){o.innerHTML='<div class="pname">A-'+n+'</div><div class="pmeta">sem ticket — ancestral não pesquisado</div>';render();return}
+ if(p.living){o.innerHTML='<div class="pname">Pessoa viva</div><div class="pmeta">A-'+n+' · dados ocultos</div>'+(n>1?fld("filho(a) de quem desce",relLink(Math.floor(n/2),D[Math.floor(n/2)]?D[Math.floor(n/2)].name:"A-"+Math.floor(n/2))):"");render();return}
  let h='<div class="pname">'+p.name+'</div><div class="pmeta">A-'+n+' · geração '+p.gen+(p.sex?' · '+(p.sex==="M"?"homem":"mulher"):"")+(p.status?' · '+p.status:"")+'</div>';
  h+=fld("nível de evidência",p.evidence?badge(p.evidence)+(TL[p.evidence]||""):"<i>não declarado</i>");
  if(p.aka.length)h+=fld("também grafado",p.aka.join(" · "));
@@ -266,6 +496,9 @@ function select(n){sel=n;const p=D[n];const o=document.getElementById("det");
  if(p.same.length)h+=fld("mesma pessoa que",p.same.map(x=>relLink(x,"A-"+x)).join(" · "));
  if(p.sources.length){h+='<h2 style="margin-top:18px">fontes</h2>';
   for(const s of p.sources){h+='<div class="src">'+badge(s.tier)+'<span class="cite">'+(s.url?'<a href="'+s.url+'" target="_blank" rel="noopener">'+(s.cite||s.url)+'</a>':(s.cite||""))+'</span>'+(s.transcript?'<div class="tr">'+s.transcript+'</div>':"")+'</div>'}}
+ if(p.searches.length){h+='<h2 style="margin-top:18px">buscas já feitas</h2>';
+  for(const s of p.searches){h+='<div class="src"><b>'+X(RS[s.result]||s.result||"sem resultado declarado")+'</b> · <span class="cite">'+X(s.where)+'</span>'
+   +'<div class="tr">'+[s.ref,s.period,[].concat(s.terms||[]).join(", "),MT[s.method]||s.method,s.date&&"busca em "+s.date].filter(Boolean).map(X).join(" · ")+(s.notes?"\\n"+X(s.notes):"")+'</div></div>'}}
  if(p.missing)h+='<h2 style="margin-top:18px">falta para subir de nível</h2><div class="miss">'+p.missing+'</div>';
  if(p.notes)h+='<h2 style="margin-top:18px">notas</h2><div style="font-size:13px;white-space:pre-wrap">'+p.notes+'</div>';
  if(p.media.length){h+='<h2 style="margin-top:18px">imagens</h2><div class="thumbs">'+p.media.map(m=>'<img src="'+MEDIA+'/'+m+'" onclick="openLightbox(this.src)" alt="">').join("")+'</div>'}
@@ -279,15 +512,36 @@ const o = parseArgs(process.argv);
 const { people, problems } = loadTickets(o.tickets);
 addMedia(people, o.media);
 if (!people.has(1)) { console.error("falta o ticket A-1 (o probando)."); process.exit(1); }
-const issues = validate(people);
-const st = stats(people);
+const living = findLiving(people, o.ano);
+const issues = [
+  ...validate(people).map((text) => ({ nums: [Number(text.match(/^A-(\d+)/)[1])], text })),
+  ...auditDates(people),
+  ...auditSearches(people),
+];
+const shown = o.incluirVivos ? { people, warnings: [], privateMedia: [] } : redact(people, living);
+const st = stats(shown.people);
+// Na página pública não entram avisos sobre pessoas ocultas nem trechos de fichas ilegíveis.
+const pageIssues = issues.filter((i) => o.incluirVivos || !i.nums.some((n) => living.has(n))).map((i) => i.text);
+const pageProblems = o.incluirVivos ? problems : problems.length ? [`${problems.length} ficha(s) com problema de leitura, detalhadas no terminal`] : [];
 mkdirSync(o.out, { recursive: true });
-writeFileSync(join(o.out, "index.html"), html(people, st, issues, problems, { ...o, mediaRel: "../" + basename(o.media) }), "utf8");
-writeFileSync(join(o.out, "ancestrais.csv"), toCSV(people), "utf8");
+writeFileSync(join(o.out, "index.html"), html(shown.people, st, pageIssues, pageProblems, { ...o, mediaRel: "../" + basename(o.media), living: living.size, hidden: o.incluirVivos ? 0 : living.size }), "utf8");
+writeFileSync(join(o.out, "ancestrais.csv"), toCSV(shown.people), "utf8");
+const buscas = searchesCSV(shown.people);
+if (buscas) writeFileSync(join(o.out, "buscas.csv"), buscas, "utf8");
+else rmSync(join(o.out, "buscas.csv"), { force: true }); // não deixar a de uma geração anterior
 
 console.log(`${people.size} ancestrais, ${Object.keys(st.byGen).length} gerações`);
 console.log("por nível: " + TIERS.map((t) => `${t}=${st.byTier[t]}`).join("  ") + `  sem=${st.total - TIERS.reduce((a, t) => a + st.byTier[t], 0)}`);
 for (const [s, c] of Object.entries(st.byStatus)) console.log(`  ${s}: ${c}`);
 if (problems.length) { console.log(`\n${problems.length} arquivo(s) com problema:`); problems.forEach((p) => console.log("  ! " + p)); }
-if (issues.length) { console.log(`\n${issues.length} inconsistência(s):`); issues.slice(0, 30).forEach((i) => console.log("  - " + i)); }
+if (issues.length) { console.log(`\n${issues.length} inconsistência(s):`); issues.slice(0, 30).forEach((i) => console.log("  - " + i.text)); }
+if (living.size) {
+  const ids = [...living].sort((a, b) => a - b).map((n) => "A-" + n).join(", ");
+  console.log(o.incluirVivos
+    ? `\nUSO PRIVADO: inclui dados de ${living.size} pessoa(s) possivelmente viva(s) (${ids}). Não publicar.`
+    : `\n${living.size} pessoa(s) possivelmente viva(s), dados ocultos: ${ids}`);
+}
+shown.warnings.forEach((w) => console.log("  * " + w));
+if (shown.privateMedia.length) console.log(`  * imagens que não devem ser publicadas com a pasta de mídia: ${shown.privateMedia.join(", ")}`);
+if (buscas) console.log(`\n→ ${join(o.out, "buscas.csv")}`);
 console.log(`\n→ ${join(o.out, "index.html")}\n→ ${join(o.out, "ancestrais.csv")}`);

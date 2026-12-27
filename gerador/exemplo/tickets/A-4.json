@@ -12,5 +12,20 @@
   },
   "missing": "O óbito de 1960 nomeia os pais, mas é tardio. Procurar o batismo, que é anterior e mais próximo do fato.",
   "notes": "Exemplo de conflito entre registro tardio e registro anterior.",
-  "same_person_as": []
+  "same_person_as": [],
+  "searches": [
+    {
+      "date": "2026-12-20",
+      "where": "Paróquia de Vila Exemplo, batismos",
+      "ref": "grupo de imagens 0000000",
+      "period": "1880-1890",
+      "terms": [
+        "Exemplo",
+        "Exenplo"
+      ],
+      "method": "texto_integral",
+      "result": "nada",
+      "notes": "O volume tem texto integral. Falta ler as imagens uma a uma."
+    }
+  ]
 }
