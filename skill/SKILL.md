@@ -28,7 +28,7 @@ Detalhe completo, com a numeração Ahnentafel e a ressalva do colapso de pedigr
 
 Ler a referência que corresponde ao caso:
 
-- `referencias/brasil.md` — a técnica de busca em texto integral por DGS no FamilySearch, que é o que mais rende; APERS; Campinas; imigração.
+- `referencias/brasil.md` — a técnica de busca em texto integral por DGS no FamilySearch, que é o que mais rende; APERS; Campinas; imigração. **Na Hospedaria de São Paulo, muitos dependentes estão no índice sem sobrenome:** ler a seção antes de concluir que a pessoa não consta.
 - `referencias/alegrete.md` — livros de tabelionato com cartas de alforria, paroquiais, registro civil e bibliografia.
 - `referencias/brasil-escravidao.md` — **ler a abertura antes de qualquer busca sobre ancestral escravizado.** Há um ponto de método que inverte a genealogia convencional: a chave de busca costuma ser o nome do escravizador, não o do ancestral.
 - `referencias/portugal.md` e `referencias/italia.md`.

@@ -64,6 +64,26 @@ Nascimentos, por número de grupo:
 
 **Imigração** — listas de desembarque em Santos e matrícula da Hospedaria de Imigrantes: Arquivo Público do Estado de São Paulo e acervo do Memorial do Imigrante. Ausência de registro de chegada é comum e **não refuta** a migração: há períodos com lacuna documental inteira. Quando nada aparece, testar também o desembarque em Buenos Aires: ver [Argentina](argentina.md).
 
+### Hospedaria de Imigrantes: como achar mulher, filhos e agregados
+
+*Testado em 27/12/2026, com buscas de 1890 a 1901 e leitura de mais de 40 páginas de matrícula.*
+
+[Busca nos livros de matrícula](https://web.arquivoestado.sp.gov.br/web/acervo/solicitacao_certidoes/hospedaria), no Arquivo Público do Estado de São Paulo. Aceita pedaço de nome e de sobrenome, com filtro por ano.
+
+**Muitos dependentes estão no índice sem sobrenome.** O livro traz o sobrenome só na linha do chefe da família, e o índice repete isso: nos dependentes, o campo aparece vazio ou como "Sem Informação". Quem busca só pelo sobrenome encontra o chefe e não vê os outros. Em registros de 1901 apareceram dependentes com sobrenome, portanto o preenchimento varia conforme o livro.
+
+Para procurar um dependente:
+
+1. Buscar pelo sobrenome, com o ano, e anotar livro e página de cada chefe de família.
+2. Abrir "Ver Digitalizado" em cada um e ler a família inteira. Se ela estiver no fim da folha, abrir a página seguinte: o endereço do PDF termina em livro e página, como `L047_070.pdf`.
+3. Se não aparecer, deixar o sobrenome em branco e buscar **só o prenome, com o ano**. Separar pela idade e abrir a página. É a única forma de achar quem viajou agregado a uma família de outro sobrenome.
+
+O passo 3 só é viável com nome pouco comum ou com o ano aproximado da chegada: um pedaço de prenome italiano comum trouxe mais de 700 registros num único ano.
+
+**Nome e sobrenome podem estar trocados.** Há livros em que o escrivão alternou a ordem. Repetir a busca com o sobrenome no campo do nome.
+
+**Busca vazia deixa a lista anterior na tela.** O site avisa numa janela e mantém os resultados da busca passada por baixo. Conferir se o ano e o nome da lista são os que foram pedidos.
+
 ## Pessoas escravizadas
 
 Ver [`brasil-escravidao.md`](brasil-escravidao.md). Tem um ponto de método logo na abertura que inverte a genealogia convencional, e sem ele a busca não produz resultado.
