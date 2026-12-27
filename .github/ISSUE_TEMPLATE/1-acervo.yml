@@ -1,0 +1,58 @@
+name: Acervo ou coordenada de arquivo
+description: Arquivo, base, número de filme ou grupo, e-mail que responde
+title: "Acervo: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Esta página é pública. **Não inclua dados de pessoas vivas nem a sua árvore.** Se precisar de exemplo, invente um.
+  - type: input
+    id: nome
+    attributes:
+      label: Acervo e endereço
+      description: Instituição, nome do conjunto e link, número de filme ou grupo.
+    validations: { required: true }
+  - type: input
+    id: cobertura
+    attributes:
+      label: Lugar e período
+      placeholder: "Ex.: Vila Exemplo, 1850-1889"
+    validations: { required: true }
+  - type: textarea
+    id: conteudo
+    attributes:
+      label: O que há nele e em que caso ajuda
+    validations: { required: true }
+  - type: dropdown
+    id: acesso
+    attributes:
+      label: Como se consulta
+      multiple: true
+      options:
+        - Busca por nome
+        - Texto integral
+        - Imagem, sem busca
+        - Só catálogo ou descrição
+        - Só presencial
+    validations: { required: true }
+  - type: dropdown
+    id: verificacao
+    attributes:
+      label: Como você verificou
+      options:
+        - Consultei e encontrei registros
+        - Abri, mas não concluí uma busca
+        - Vi citado em outra obra
+        - Não verifiquei
+    validations: { required: true }
+  - type: input
+    id: data
+    attributes:
+      label: Data da verificação
+      placeholder: "dd/mm/aaaa"
+    validations: { required: true }
+  - type: textarea
+    id: limites
+    attributes:
+      label: Limites e lacunas
+      description: Anos que faltam, falhas da busca, o que uma busca vazia significa ali.

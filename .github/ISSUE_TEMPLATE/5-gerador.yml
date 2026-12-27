@@ -1,0 +1,24 @@
+name: Problema no gerador ou na skill
+description: Erro ao montar a árvore ou ao usar a skill
+title: "Gerador: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Não cole fichas reais.** Reproduza o erro com pessoas inventadas, como as de `gerador/exemplo/`.
+  - type: textarea
+    id: erro
+    attributes:
+      label: O que aconteceu e o que você esperava
+    validations: { required: true }
+  - type: textarea
+    id: reproduzir
+    attributes:
+      label: Como reproduzir
+      description: Comando usado, mensagem do terminal e ficha de exemplo inventada.
+    validations: { required: true }
+  - type: input
+    id: versao
+    attributes:
+      label: Versão e sistema
+      placeholder: "Ex.: 1.4.0, Node 22, Windows"

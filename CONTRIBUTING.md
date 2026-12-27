@@ -10,7 +10,7 @@
 
 ## Como
 
-Issue ou pull request. Para entrada em `acervos/`, incluir sempre:
+[Issue](https://github.com/rafaaevangelista/genealogia-italo-luso-brasileira/issues/new/choose), com um formulário para cada tipo de contribuição, ou pull request. Para entrada em `acervos/`, incluir sempre:
 
 - o que é o acervo e o que ele cobre, com período
 - como se chega nele (URL, número de filme ou grupo, instituição)

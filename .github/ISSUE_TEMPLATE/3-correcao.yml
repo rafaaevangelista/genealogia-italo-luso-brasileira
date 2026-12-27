@@ -1,0 +1,22 @@
+name: Correção ou pendência resolvida
+description: Coordenada errada, link morto, erro no texto ou resposta a uma pendência
+title: "Correção: "
+body:
+  - type: input
+    id: onde
+    attributes:
+      label: Onde está
+      description: Arquivo e trecho.
+      placeholder: "Ex.: acervos/alegrete.md, óbitos 1889-1908"
+    validations: { required: true }
+  - type: textarea
+    id: correcao
+    attributes:
+      label: O que está errado ou faltando, e qual é o correto
+    validations: { required: true }
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Como você verificou
+      description: Fonte, link ou imagem consultada, com a data.
+    validations: { required: true }

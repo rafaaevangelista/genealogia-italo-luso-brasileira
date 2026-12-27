@@ -1,0 +1,28 @@
+name: Método de pesquisa
+description: Um modo de procurar, ler ou avaliar documentos, inclusive o que não funcionou
+title: "Método: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Esta página é pública. **Não inclua dados de pessoas vivas nem a sua árvore.** Explique para quem não acompanhou a pesquisa.
+  - type: textarea
+    id: problema
+    attributes:
+      label: Que problema resolve
+    validations: { required: true }
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como fazer, passo a passo
+    validations: { required: true }
+  - type: textarea
+    id: teste
+    attributes:
+      label: O que você testou e o que encontrou
+      description: Inclua a data. Se não testou, diga que não testou.
+    validations: { required: true }
+  - type: textarea
+    id: limites
+    attributes:
+      label: Quando engana ou não funciona

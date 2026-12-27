@@ -1,0 +1,23 @@
+name: Sugestão de historiadores e arquivistas
+description: Fonte, bibliografia, crítica ao método ou à interpretação
+title: "Sugestão: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Críticas são bem-vindas, também ao que o repositório supõe sobre os arquivos e sobre as relações sociais que eles registram. Não é preciso conhecer o GitHub nem escrever código.
+  - type: textarea
+    id: sugestao
+    attributes:
+      label: Sua sugestão ou crítica
+    validations: { required: true }
+  - type: textarea
+    id: referencias
+    attributes:
+      label: Referências
+      description: Obras, fundos ou séries documentais.
+  - type: input
+    id: credito
+    attributes:
+      label: Como quer ser citado, se a sugestão for incorporada
+      description: Opcional. O que você escrever aqui fica público.
