@@ -1,6 +1,6 @@
 # Acervos — Argentina
 
-*Verificado em 27/12/2026, pelas páginas das instituições. Os formulários de busca foram abertos, mas nenhuma busca foi concluída: o do CEMLA exige CAPTCHA e o do Archivo General de la Nación ficou parado em "Cargando resultados". O formato dos resultados está descrito conforme as próprias páginas.*
+*Verificado em 27/12/2026. A busca do CEMLA foi testada com três consultas. A do Archivo General de la Nación ficou parada em "Cargando resultados", e o que se diz dela aqui vem da própria página.*
 
 ## Quando procurar aqui
 
@@ -14,6 +14,8 @@ Busca em `search.cemla.com`; apresentação em `cemla.com`.
 
 **Como buscar.** O sobrenome é obrigatório. Nome e período são opcionais. Há um CAPTCHA a cada formulário, portanto a busca é manual.
 
+**O nome não aceita pedaço.** "Pas" não trouxe nada, e "Pasquale" trouxe oito registros com o mesmo sobrenome. Para pegar todas as grafias de uma vez, deixar o nome em branco, buscar só pelo sobrenome e ler a lista.
+
 **O que a base registra.** Sobrenome, nome, nacionalidade, estado civil, idade na chegada, profissão, data de chegada, navio e porto de embarque. O lugar de nascimento só começa a aparecer em 1925, e nem sempre. **Não há nome dos pais nem data de nascimento.**
 
 **Período.** O CEMLA informa de 1882 a 1960, com falhas:
@@ -23,7 +25,11 @@ Busca em `search.cemla.com`; apresentação em `cemla.com`.
 - 1933 a 1937: na maior parte, só italianos e espanhóis.
 - Depois de 1937, outras instituições descrevem uma cobertura menor que a informada pelo CEMLA: 1938-1945, 1947-1948, parte de 1949 e 1950. **Pendência:** confirmar com o CEMLA.
 
-**Cem resultados é o teto.** Sobrenome comum passa disso, e o que sobra não aparece. Acrescentar o nome e dividir a busca por períodos.
+**Cem resultados é o teto, e o corte é no fim do período.** No teste, uma busca de 1890 a 1915 parou em dezembro de 1907, com os registros mais antigos. Se vierem exatamente cem, anotar a data do último e recomeçar dali. O período de fato coberto é o que vai para `searches[]`, não o que foi pedido.
+
+**Há registros repetidos.** A mesma pessoa pode aparecer duas vezes, com pequenas diferenças de preenchimento. Contar pessoas, não linhas.
+
+**A base inclui quem embarcou no Brasil.** Há famílias italianas com Santos e Rio de Janeiro como porto de embarque. Serve, portanto, também para quem viveu no Brasil e seguiu para a Argentina.
 
 **Reutilização.** A página de termos de uso não tem regra nenhuma, só texto de preenchimento. Na falta de licença, não copiar a base nem automatizar consultas sem autorização. Contato: `cemla@cemla.com`.
 
