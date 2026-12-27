@@ -62,7 +62,7 @@ Nascimentos, por número de grupo:
 
 **Paulista colonial** — Museu Republicano de Itu; Centro de Memória da Unicamp (`atom.cmu.unicamp.br`), que tem manuscritos genealógicos digitalizados, inclusive subsídios e correções à *Genealogia Paulistana*.
 
-**Imigração** — listas de desembarque em Santos e matrícula da Hospedaria de Imigrantes: Arquivo Público do Estado de São Paulo e acervo do Memorial do Imigrante. Ausência de registro de chegada é comum e **não refuta** a migração: há períodos com lacuna documental inteira.
+**Imigração** — listas de desembarque em Santos e matrícula da Hospedaria de Imigrantes: Arquivo Público do Estado de São Paulo e acervo do Memorial do Imigrante. Ausência de registro de chegada é comum e **não refuta** a migração: há períodos com lacuna documental inteira. Quando nada aparece, testar também o desembarque em Buenos Aires: ver [Argentina](argentina.md).
 
 ## Pessoas escravizadas
 

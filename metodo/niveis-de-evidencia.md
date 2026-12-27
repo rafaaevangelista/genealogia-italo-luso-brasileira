@@ -43,7 +43,7 @@ Vale lembrar também que o número de ancestrais genealógicos dobra a cada gera
 
 ## Campos do ticket
 
-`ahnentafel`, `name`, `aka`, `sex`, `birth`/`marriage`/`death` (cada um com `date`, `place`, `evidence`, `source`), `father`, `mother`, `status` (`confirmado` / `em_pesquisa` / `frio`), `evidence`, `sources[]` (com `tier`, `cite`, `url`, `transcript`), **`missing`**, `notes`, `media[]`, `same_person_as[]`.
+`ahnentafel`, `name`, `aka`, `sex`, `birth`/`marriage`/`death` (cada um com `date`, `place`, `evidence`, `source`), `father`, `mother`, `status` (`confirmado` / `em_pesquisa` / `frio`), `evidence`, `sources[]` (com `tier`, `cite`, `url`, `transcript`), **`missing`**, `notes`, `media[]`, `same_person_as[]`, `searches[]`, `living`.
 
 O campo **`missing`** é o que organiza o trabalho: nele vai, em uma frase, o que falta para aquele ticket subir de nível. "Abrir a imagem do assento" é diferente de "localizar o livro de óbitos de 1889-1908", que é diferente de "não há pista alguma". A fila de pesquisa é a lista dos `missing`, ordenada pelo número de ancestrais que cada um destrava.
 
